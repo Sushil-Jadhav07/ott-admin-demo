@@ -1,0 +1,104 @@
+/*
+ * IMAXX Admin design tokens. Import after `@import "tailwindcss"`.
+ *
+ * Two themes share one set of names. Dark is the default and lives in @theme (so Tailwind generates the
+ * utilities); light overrides the same variables under html[data-theme="light"]. Components only ever use the
+ * token utilities (bg-surface, text-muted, border-line, ...), so switching theme never needs component changes.
+ *
+ * The primary amber (#ffb33c) is the same in both themes. Where amber is used as TEXT on a light surface it would
+ * be unreadable, so text uses `amber-ink`: identical to amber in dark, a deeper bronze in light.
+ */
+@theme static {
+  --color-bg: #151515;
+  --color-sidebar: #111111;
+  --color-surface: #1f1f1f;
+  --color-surface-2: #272727;
+  --color-surface-3: #313131;
+  --color-line: #363636;
+  --color-line-soft: #2b2b2b;
+  --color-text: #f4f4f2;
+  --color-muted: #a8a8a4;
+  --color-dim: #8a8a86;
+  --color-amber: #ffb33c;
+  --color-amber-deep: #e89a1c;
+  --color-amber-hover: #ffc464;
+  --color-amber-ink: #ffb33c;
+  --color-on-amber: #1a1000;
+  --color-ok: #4ade80;
+  --color-warn: #fbbf24;
+  --color-bad: #ff6b7a;
+  --color-info: #5cc8ff;
+  --color-chart-1: #ffb33c;
+  --color-chart-1-line: #ffb33c;
+  --color-chart-2: #6fb08f;
+  --color-chart-3: #8a8178;
+  --color-chart-4: #5cc8ff;
+  --color-chart-5: #b28cff;
+  --color-chart-6: #ff8a65;
+  --color-chart-grid: #3a3a3a;
+  --color-funnel-1: #5d554c;
+  --color-funnel-2: #6fb08f;
+  --color-funnel-3: #ffb33c;
+  --color-funnel-1-ink: #f4f4f2;
+  --color-funnel-2-ink: #10231a;
+  --color-funnel-3-ink: #1a1000;
+  --font-brand: "Bebas Neue", "Oswald", Impact, "Arial Narrow", sans-serif;
+  --font-display: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --shadow-pop: 0 18px 50px -12px rgb(0 0 0 / 0.65);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset;
+}
+
+/* Light theme: warm cream, same primary. */
+html[data-theme="light"] {
+  --color-bg: #f6eee0;
+  --color-sidebar: #fbf6ea;
+  --color-surface: #fdf9f1;
+  --color-surface-2: #f6edda;
+  --color-surface-3: #ede1c8;
+  --color-line: #e4d6ba;
+  --color-line-soft: #eee3cd;
+  --color-text: #2a2117;
+  --color-muted: #5c4d39;
+  --color-dim: #6a5b46;
+  --color-amber-ink: #7d4a04;
+  --color-ok: #166a3a;
+  --color-warn: #7a5000;
+  --color-bad: #af2038;
+  --color-info: #125b8a;
+  --color-chart-1: #eba233;
+  --color-chart-1-line: #b8741a;
+  --color-chart-2: #4f9a74;
+  --color-chart-3: #b7c58b;
+  --color-chart-4: #2f6fa3;
+  --color-chart-5: #7a52b3;
+  --color-chart-6: #c25a32;
+  --color-chart-grid: #e8dcc3;
+  --color-funnel-1: #fbd58a;
+  --color-funnel-2: #a9c9a4;
+  --color-funnel-3: #2f7d58;
+  --color-funnel-1-ink: #3a2a10;
+  --color-funnel-2-ink: #1d3a2a;
+  --color-funnel-3-ink: #ffffff;
+  --shadow-pop: 0 18px 40px -14px rgb(90 60 20 / 0.3);
+  --shadow-card: 0 1px 2px rgb(90 60 20 / 0.06);
+}
+
+@layer base {
+  html { color-scheme: dark; background: var(--color-bg); }
+  html[data-theme="light"] { color-scheme: light; }
+  body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  :focus-visible { outline: 2px solid var(--color-amber); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: rgb(255 179 60 / 0.35); }
+  button, [role="button"], a, select, summary { touch-action: manipulation; }
+  dialog::backdrop { background: rgb(0 0 0 / 0.7); backdrop-filter: blur(3px); }
+  html[data-theme="light"] dialog::backdrop { background: rgb(60 40 10 / 0.42); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; } }
+}
+
+@utility scrollbar-none { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility font-display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; }
+
+@keyframes imaxx-shimmer { 0% { background-position: -300px 0; } 100% { background-position: 300px 0; } }
+@keyframes imaxx-pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes imaxx-hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

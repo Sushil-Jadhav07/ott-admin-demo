@@ -1,0 +1,41 @@
+# IMAXX Admin: Apache / LiteSpeed rules (Hostinger and similar).
+# Vite copies this file into dist/ on `npm run build`. Upload everything inside dist/ (including this file) to the web root.
+# The dashboard is 100% static: no Node.js, no database and no API server are needed. The demo data lives in the browser.
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Always use HTTPS (skipped when a proxy or CDN in front already terminated TLS).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # A missing build file must stay a 404 instead of returning the app page.
+  RewriteRule ^(assets|demo-assets)/ - [L]
+
+  # Page addresses (/login, /users, /content/abc ...) open the app, also on reload and direct links.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Files under /assets have a content hash in their name, so they can be cached for a year.
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # The app page is always re-checked, so a new upload shows up at once.
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/vtt
+</IfModule>
